@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RYZE FAST CHOICE THREE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@700;800&family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--p:#E8590C;--pd:#C2410C;--pl:#FFE9DB;--bg:#FFF4EC;--bg2:#FFF0E3;--g:#1F8F5C;--gl:#E3F4EB;--card:#fff;--tx:#16120F;--tx2:#6E625A;--bd:#F3D9C6;--red:#C92A2A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--p:#FF7A33;--pl:#3a2418;--bg:#17110E;--bg2:#1d1511;--g:#4ADE9A;--gl:#16301f;--card:#241C17;--tx:#F6EEE8;--tx2:#B5A79C;--bd:#3a2d25;--red:#ff8787}}
+:root[data-theme="dark"]{--p:#FF7A33;--pl:#3a2418;--bg:#17110E;--bg2:#1d1511;--g:#4ADE9A;--gl:#16301f;--card:#241C17;--tx:#F6EEE8;--tx2:#B5A79C;--bd:#3a2d25;--red:#ff8787}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,"Hind Siliguri",sans-serif}
+h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:600;cursor:pointer;min-height:44px;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}.btn.d{background:var(--red)}
+input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+label{font-size:13px;color:var(--tx2);display:block;margin-bottom:4px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--pl),var(--bg) 60%,var(--gl))}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px;width:100%;max-width:380px;box-shadow:0 12px 40px #e8590c22}
+.box h1{font-size:28px;color:var(--p)}
+#app{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:230px;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;overflow:auto;transition:transform .25s;z-index:30}
+aside .logo{font:800 20px "Anek Bangla";color:var(--p);padding:0 8px 14px}
+aside a{display:block;padding:11px 12px;border-radius:12px;color:var(--tx2);cursor:pointer;font-weight:500}
+aside a.on{background:var(--pl);color:var(--pd);font-weight:600}
+[data-theme="dark"] aside a.on{color:var(--p)}
+main{margin-left:230px;padding:18px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.top h2{font-size:24px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 2px 10px #e8590c10}
+.kpi small{color:var(--tx2);display:block}.kpi b{font:800 22px "Anek Bangla",Inter}
+.kpi.g b{color:var(--g)}.kpi.r b{color:var(--red)}.kpi.o b{color:var(--p)}
+.sec{margin:16px 0 8px;font:700 17px "Anek Bangla"}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.item:last-child{border:0}.item .m{font-size:13px;color:var(--tx2)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--gl);color:var(--g);font-weight:600}.tag.r{background:#ffe3e3;color:var(--red)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+nav.bot{display:none}
+#menu{display:none}
+#scrim{display:none}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--g));transition:width .8s}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+#brand{display:none;font:800 clamp(26px,7.5vw,46px)/1.1 "Anek Bangla",sans-serif;color:var(--p);margin:-2px 0 14px;word-break:break-word}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;font-weight:700;cursor:pointer}
+#modal{display:none;position:fixed;inset:0;background:#0007;z-index:60;padding:16px;overflow:auto}#modal.on{display:block}
+.mb{background:var(--card);border-radius:18px;padding:18px;max-width:520px;margin:20px auto}
+.or{text-align:center;color:var(--tx2);margin:10px 0;font-size:13px}.lk{text-align:center;font-size:14px}.lk a{color:var(--p);cursor:pointer;font-weight:600}
+textarea{width:100%;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--card);margin-bottom:8px}
+@media print{aside,nav.bot,.btn,.top,#modal{display:none!important}main{margin:0}}
+.top,.top .row{flex-wrap:nowrap;align-items:center}.top .row:first-child{min-width:0;flex:1}.top h2{font-size:clamp(18px,5.2vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 10px 28px #e8590c44}.hero>small{opacity:.9}.hero>b{display:block;font:800 clamp(30px,9vw,42px)/1.1 "Anek Bangla",Inter,sans-serif;margin:2px 0 14px}.hs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#ffffff26;border-radius:14px;padding:10px}.hs small{display:block;font-size:11px;opacity:.9}.hs span{font-weight:700;font-size:14px}
+.kpi{position:relative;padding:12px 14px!important}.ki{position:absolute;right:10px;top:8px;font-size:18px}.kpi b{font-size:20px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dt{position:relative}.dt input{position:relative;appearance:none;-webkit-appearance:none;padding-right:36px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8590C' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E") no-repeat right 10px center/18px}.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0}.dt input.e::-webkit-datetime-edit{color:transparent}.ph{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx2);pointer-events:none;font-size:14px}
+.fade{animation:f .3s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){
+aside{transform:translateX(-100%);width:260px}aside.open{transform:none}
+#scrim.on{display:block;position:fixed;inset:0;background:#0006;z-index:20}
+main{margin:0;padding:14px 14px 90px}#menu{display:inline-block}
+nav.bot{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+nav.bot a{flex:1;text-align:center;font-size:11px;padding:6px 2px;color:var(--tx2);cursor:pointer}nav.bot a.on{color:var(--p);font-weight:600}
+}
+</style></head><body>
+<div id="login"><div class="box"><h1>RYZE FAST CHOICE THREE</h1><div id="auth"></div></div></div>
+<div id="app">
+<div id="scrim" onclick="drawer(0)"></div>
+<aside id="side"><div class="logo">RYZE FAST CHOICE THREE</div><div id="links"></div></aside>
+<main><div class="top"><div class="row" style="align-items:center"><button class="btn s sm" id="menu" onclick="drawer(1)">☰</button><h2 id="title"></h2></div>
+<div class="row" style="align-items:center"><button class="btn s sm" onclick="theme()" aria-label="থিম">◐</button><button class="avatar" id="av" onclick="profile()" aria-label="প্রোফাইল"></button></div></div>
+<div id="brand">RYZE FAST CHOICE THREE</div><div id="view" class="fade"></div></main>
+<nav class="bot" id="bot"></nav></div>
+<div id="modal" onclick="if(event.target===this)closeM()"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const SK='ryze_db_v1',UK='ryze_user';
+const tk=(n)=>'৳'+(+n||0).toLocaleString('en-IN');
+const pad=n=>String(n).padStart(2,'0');const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};let master=today();const ld=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ROLES={'Super Admin':['view','add','edit','delete','export','fin','users'],Admin:['view','add','edit','delete','export','fin','users'],Executive:['view','export','fin'],Supervisor:['view','add','edit','export','fin'],'Data Entry Operator':['view','add'],Staff:['view','add','export'],Viewer:['view']};
+let db,user,cur='dash',range={from:'',to:''};
+function load(){try{db=JSON.parse(localStorage.getItem(SK))}catch(e){}
+ if(!db)db={rng:[],sim:[],pay:[],sal:[],exp:[],simm:[],sup:[],log:[]};
+ ['rng','sim','pay','sal','exp','simm','sup','log','emp','reqs'].forEach(k=>db[k]=db[k]||[]);db.users=db.users||{};db.simm.forEach(r=>{if(r.outst===undefined)r.outst=Math.max(0,(+r.total||0)-(+r.received||0))});db.pay.forEach(r=>{if(r.outst===undefined)r.outst=0});}
+function save(){try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){toast('সংরক্ষণ ব্যর্থ')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000)}
+const emp=e=>db.emp.find(x=>x.email===e);
+const isCC=()=>!!(user&&emp(user)&&emp(user).cc);const isAdm=()=>!!(user&&emp(user)&&/Admin/.test(emp(user).role));
+function can(a){const e=user&&emp(user);return !!(e&&ROLES[e.role]&&ROLES[e.role].includes(a))}
+function audit(a){db.log.unshift({t:new Date().toLocaleString('en-GB'),u:user,a});db.log=db.log.slice(0,100)}
+/* module config: f=[key,label,type] ; c=computed [label,fn,kind] ; main = title fn */
+const rangerOpts=()=>db.rng.filter(r=>r.status!=='Inactive').map(r=>r.name);
+const M={
+sim:{n:'SIM এন্ট্রি',ic:'📶',d:'date',f:[['date','তারিখ','date'],['ranger','রেঞ্জার','rg'],['alt','বিকল্প নাম','text'],['rso','RSO কোড','text'],['ret','রিটেইলার কোড','text'],['qty','SIM পরিমাণ','num'],['payable','মোট প্রদেয়','num'],['received','প্রাপ্ত টাকা','num']],c:[['বাকি',r=>Math.max(0,r.payable-r.received),'due']],t:r=>r.ranger+' · '+r.qty+' SIM',amt:r=>tk(r.payable)},
+due:{n:'বাকি ব্যবস্থাপনা',ic:'⏳',custom:'due'},
+pay:{n:'রিটেইলার কালেকশন',ic:'💵',d:'date',f:[['date','তারিখ','date'],['ranger','রেঞ্জার','rg'],['amount','আদায় (BDT)','num'],['outst','বাকি (BDT)','num']],c:[['মোট হিসাব',r=>(+r.amount||0)+(+r.outst||0),'tot']],t:r=>r.ranger,amt:r=>tk(r.amount)},
+sal:{n:'বেতন ঘাটতি',ic:'👛',d:'month',f:[['month','মাস','month'],['ranger','রেঞ্জার','rg'],['rso','RSO কোড','text'],['payable','বেতন প্রদেয়','num'],['paid','বেতন পরিশোধ','num']],c:[['ঘাটতি',r=>Math.max(0,r.payable-r.paid),'due']],t:r=>r.ranger+' · '+r.month,amt:r=>tk(r.payable)},
+exp:{n:'অফিস খরচ',ic:'🧾',d:'date',f:[['date','তারিখ','date'],['desc','বিবরণ','text'],['cat','ক্যাটাগরি','sel',['Rent','Transport','Utility','Stationery','Other']],['amount','টাকা','num'],['remarks','মন্তব্য','text']],c:[],t:r=>r.desc+' · '+r.cat,amt:r=>tk(r.amount)},
+simm:{n:'SIM ম্যানেজার',ic:'🔁',d:'date',f:[['date','তারিখ','date'],['react','রিঅ্যাকটিভ SIM সংখ্যা','num'],['received','পেমেন্ট প্রাপ্ত (BDT)','num'],['outst','বাকি (BDT)','num'],['remarks','মন্তব্য','text']],c:[['মোট',r=>(+r.received||0)+(+r.outst||0),'tot']],t:r=>r.react+' SIM রিঅ্যাকটিভ',amt:r=>tk(r.received)},
+ana:{n:'অ্যানালিটিক্স',ic:'📈',custom:'ana'},
+sup:{n:'সুপারভাইজার পেমেন্ট',ic:'🧑‍💼',d:'date',f:[['date','তারিখ','date'],['supervisor','সুপারভাইজার','text'],['amount','টাকা','num'],['status','স্ট্যাটাস','sel',['Paid','Pending']],['ref','ট্রানজ্যাকশন','text']],c:[],t:r=>r.supervisor+' · '+r.status,amt:r=>tk(r.amount)},
+rng:{n:'রেঞ্জার',ic:'👥',f:[['name','রেঞ্জার নাম','text'],['alt','বিকল্প নাম','text'],['rso','RSO কোড','text'],['ret','রিটেইলার কোড','text'],['status','স্ট্যাটাস','sel',['Active','Inactive']]],c:[],t:r=>r.name+(r.alt?' ('+r.alt+')':''),amt:r=>r.status,uniq:'rso'},
+rep:{n:'রিপোর্ট',ic:'📊',custom:'rep'}
+};
+const ORDER=['dash','ana','sim','due','pay','sal','exp','simm','sup','rng','rep'];
+const BOT=['dash','sim','pay','rng','rep'];
+function inR(r,k){const d=r[M[k].d];if(!d)return true;const f=range.from,t=range.to;
+ if(k==='sal'){return(!f||d>=f.slice(0,7))&&(!t||d<=t.slice(0,7))}return(!f||d>=f)&&(!t||d<=t)}
+const rows=k=>db[k].filter(r=>inR(r,k));
+const sum=(a,f)=>a.reduce((s,r)=>s+(+f(r)||0),0);
+const GM=/^[^\s@]+@gmail\.com$/i;let mode='login';
+async function H(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ryze:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return'x'+btoa(unescape(encodeURIComponent(p)))}}
+function setMode(m){mode=m;authUI()}
+function er(m,ok){const e=$('#aer');e.style.color=ok?'var(--g)':'var(--red)';e.textContent=m}
+function authUI(){let rm='';try{rm=localStorage.getItem('ryze_rm')||''}catch(e){}
+ const em=`<label>Gmail</label><input id="ae" type="email" autocomplete="username" placeholder="name@gmail.com" value="${rm}"><br><br>`;
+ const pw=(l,id)=>`<label>${l}</label><input id="${id}" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}"><br><br>`;
+ const back=`<p class="lk"><a onclick="setMode('login')">← Login</a></p>`;let h;
+ if(mode==='login')h=em+pw('Password','ap')+`<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="arm" style="width:20px;min-height:20px" ${rm?'checked':''}> Remember me</label><br><button class="btn" style="width:100%" onclick="login()">Login</button><div class="or">অথবা</div><button class="btn s" style="width:100%" onclick="google()"><b style="color:#4285F4">G</b> Login with Google</button><p class="lk"><a onclick="setMode('signup')">Sign up</a> · <a onclick="setMode('forgot')">Forgot password?</a></p>`;
+ else if(mode==='signup')h=`<h3>Sign up</h3><p class="m" style="color:var(--tx2);font-size:13px">শুধু কর্মচারী তালিকায় যোগ করা Gmail দিয়ে সাইন আপ করা যায়।</p>`+em+pw('Password (৬+ অক্ষর)','ap')+pw('Confirm password','ap2')+`<button class="btn" style="width:100%" onclick="signup()">Sign up</button>`+back;
+ else if(mode==='setup')h=`<h3>প্রথম সেটআপ</h3><p style="color:var(--tx2);font-size:13px">প্রথম Super Admin-এর Gmail ও পাসওয়ার্ড দিন। কোনো ডিফল্ট পাসওয়ার্ড নেই।</p>`+em+pw('Password (৬+ অক্ষর)','ap')+pw('Confirm password','ap2')+`<button class="btn" style="width:100%" onclick="setup()">তৈরি করুন</button>`;
+ else h=`<h3>Forgot password</h3><p style="color:var(--tx2);font-size:13px">আপনার Gmail দিন। Admin আপনার প্রোফাইল থেকে নতুন পাসওয়ার্ড সেট করে জানাবেন।</p>`+em+`<button class="btn" style="width:100%" onclick="forgot()">Send request</button>`+back;
+ $('#auth').innerHTML=h+`<p id="aer" style="font-size:13px"></p>`+(db.seed&&mode==='login'?`<p style="font-size:12px;color:var(--tx2)">প্রথমবার: admin@gmail.com / admin123 — লগইন করে প্রোফাইল থেকে পাসওয়ার্ড বদলান।</p>`:'')}
+function enter(e,rem){user=e;try{(rem?sessionStorage:localStorage).removeItem(UK);(rem?localStorage:sessionStorage).setItem(UK,e)}catch(x){}audit('লগইন');save();start()}
+async function login(){const e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value,a=db.users[e];
+ if(!GM.test(e))return er('সঠিক Gmail লিখুন');
+ if(!a||a.h!==await H(p))return er('Gmail বা Password ভুল');
+ if(!emp(e))return er('আপনার Gmail কর্মচারী তালিকায় নেই');
+ const rem=$('#arm').checked;try{rem?localStorage.setItem('ryze_rm',e):localStorage.removeItem('ryze_rm')}catch(x){}enter(e,rem)}
+async function signup(){const e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value,q=$('#ap2').value;
+ if(!GM.test(e))return er('সঠিক Gmail লিখুন');if(!emp(e))return er('এই Gmail কর্মচারী তালিকায় নেই। Admin-কে যোগ করতে বলুন।');
+ if(db.users[e])return er('অ্যাকাউন্ট আগেই আছে — Login করুন');if(p.length<6)return er('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');if(p!==q)return er('পাসওয়ার্ড মেলেনি');
+ db.users[e]={h:await H(p)};audit('সাইন আপ: '+e);save();enter(e,false)}
+async function setup(){if(db.emp.length)return;const e=$('#ae').value.trim().toLowerCase(),p=$('#ap').value,q=$('#ap2').value;if(!GM.test(e))return er('সঠিক Gmail লিখুন');if(p.length<6)return er('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');if(p!==q)return er('পাসওয়ার্ড মেলেনি');db.emp.push({email:e,role:'Super Admin',cc:true});db.users[e]={h:await H(p)};audit('প্রথম Super Admin: '+e);save();mode='login';enter(e,false)}
+function importUI(k){modal(`<h3>Import — ${M[k].n}</h3><p style="font-size:13px;color:var(--tx2)">CSV-এর প্রথম সারিতে কলামের নাম দিন: ${M[k].f.map(f=>f[0]).join(', ')}। তারিখ YYYY-MM-DD।</p><input type="file" accept=".csv,.txt" onchange="impFile(this,'${k}')"><br><br><textarea id="ip" rows="5" placeholder="অথবা CSV পেস্ট করুন"></textarea><button class="btn" onclick="impPrev('${k}',$('#ip').value)">প্রিভিউ</button><div id="ipv" style="margin-top:10px"></div>`)}
+function impFile(i,k){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>impPrev(k,r.result);r.readAsText(f)}
+function parseCSV(s){const rows=[];let r=[],c='',q=false;s=s.replace(/^\ufeff/,'');for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch=='"'&&s[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&s[i+1]=='\n')i++;r.push(c);c='';if(r.some(x=>x.trim()))rows.push(r);r=[]}else c+=ch}r.push(c);if(r.some(x=>x.trim()))rows.push(r);return rows}
+let imp=null;
+function impPrev(k,s){const m=M[k],rs=parseCSV(s),P=$('#ipv');if(rs.length<2)return P.innerHTML='<p style="color:var(--red)">ডেটা নেই</p>';
+ const h=rs[0].map(x=>x.trim()),idx=m.f.map(f=>{let j=h.indexOf(f[0]);return j<0?h.indexOf(f[1]):j});
+ const miss=m.f.filter((f,i)=>idx[i]<0&&!['alt','rso','ret','remarks','ref'].includes(f[0])).map(f=>f[0]);
+ if(miss.length)return P.innerHTML=`<p style="color:var(--red)">কলাম নেই: ${miss.join(', ')}</p>`;
+ const ok=[],bad=[];let dup=0;
+ rs.slice(1).forEach((r,n)=>{const o={};let e='';m.f.forEach((f,i)=>{let v=idx[i]<0?'':(r[idx[i]]||'').trim();
+  if(f[2]==='num'){if(v===''||isNaN(v)||+v<0)e=f[0]+' সংখ্যা নয়';v=+v}
+  else if(f[2]==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(v))e='তারিখ YYYY-MM-DD হতে হবে';
+  else if(f[2]==='month'&&!/^\d{4}-\d{2}$/.test(v))e='মাস YYYY-MM হতে হবে';
+  else if(['name','ranger','desc','supervisor'].includes(f[0])&&!v)e=f[0]+' ফাঁকা';o[f[0]]=v});
+  if(e)return bad.push('সারি '+(n+2)+': '+e);
+  const same=x=>m.uniq?(o[m.uniq]&&x[m.uniq]===o[m.uniq]):m.f.every(f=>String(x[f[0]])===String(o[f[0]]));
+  if(db[k].some(same)||ok.some(same))dup++;else ok.push(o)});
+ imp={k,ok};P.innerHTML=`<p>✔ ${ok.length} নতুন · ⚠ ${dup} ডুপ্লিকেট (বাদ) · ✕ ${bad.length} ত্রুটি</p>${bad.slice(0,5).map(x=>`<div style="color:var(--red);font-size:12px">${x}</div>`).join('')}${ok.length?`<br><button class="btn" onclick="impGo()">নিশ্চিত করে ইমপোর্ট</button>`:''}`}
+function impGo(){const{k,ok}=imp;ok.forEach(o=>{o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);db[k].push(o)});audit('ইমপোর্ট '+M[k].n+': '+ok.length);save();closeM();toast(ok.length+' রেকর্ড যোগ হয়েছে');render()}
+function forgot(){const e=$('#ae').value.trim().toLowerCase();if(!GM.test(e))return er('সঠিক Gmail লিখুন');
+ if(db.users[e]&&!db.reqs.includes(e)){db.reqs.push(e);save()}er('অনুরোধ নেওয়া হয়েছে। Admin নতুন পাসওয়ার্ড দেবেন।',1)}
+function google(){er('Google লগইনের জন্য Google OAuth Client ID ও সার্ভার লাগে। এখনও সংযুক্ত নয় — Gmail ও Password ব্যবহার করুন।')}
+function logout(){user=null;closeM();try{sessionStorage.removeItem(UK);localStorage.removeItem(UK)}catch(e){}$('#app').style.display='none';$('#login').style.display='grid';mode='login';authUI()}
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="mb">${h}<div style="text-align:right;margin-top:12px"><button class="btn s" onclick="closeM()">বন্ধ</button></div></div>`;m.classList.add('on')}
+function closeM(){$('#modal').classList.remove('on')}
+function profile(){const me=emp(user);let h=`<h3>${user}</h3><p style="color:var(--tx2);margin:2px 0 10px">${me.role}</p><button class="btn d sm" onclick="logout()">Logout</button>`;
+ if(isCC()){const free=db.emp.filter(e=>!db.users[e.email]),us=Object.keys(db.users);
+ h+=`<div class="sec">কর্মচারী Gmail তালিকা</div><div class="form"><div><label>Gmail</label><input id="ne" type="email" placeholder="name@gmail.com"></div><div><label>Role</label><select id="nr"><option>Data Entry Operator</option><option>Viewer</option><option>Supervisor</option><option>Executive</option><option>Staff</option><option>Admin</option><option>Super Admin</option></select></div><div><label>ইউজার তৈরির অনুমতি</label><select id="nc"><option value="0">না</option><option value="1">হ্যাঁ</option></select></div></div><button class="btn" onclick="addEmp()">তালিকায় যোগ করুন</button>`+
+ db.emp.map((e,i)=>`<div class="item"><div>${e.email}<div class="m">${e.role}${e.cc?' · ইউজার তৈরি করতে পারে':''}${db.users[e.email]?' · অ্যাকাউন্ট আছে':''}</div></div>${e.email!==user?`<button class="btn d sm" onclick="delEmp(${i})">✕</button>`:''}</div>`).join('')+
+ `<div class="sec">নতুন ইউজার তৈরি</div>`+(free.length?`<div class="form"><div><label>Gmail</label><select id="cu">${free.map(e=>`<option>${e.email}</option>`).join('')}</select></div><div><label>Password (৬+)</label><input id="cp" type="password" autocomplete="new-password"></div></div><button class="btn" onclick="mkUser()">ইউজার তৈরি করুন</button>`:`<p class="m" style="color:var(--tx2)">সবার অ্যাকাউন্ট আছে। নতুন Gmail আগে তালিকায় যোগ করুন।</p>`)+
+ `<div class="sec">পাসওয়ার্ড রিসেট</div>`+us.map((e,i)=>`<div class="item"><div>${e}${db.reqs.includes(e)?' <span class="tag r">অনুরোধ</span>':''}</div><div class="row" style="flex-wrap:nowrap"><input id="rp${i}" type="password" placeholder="নতুন পাসওয়ার্ড" style="width:130px"><button class="btn sm" onclick="resetPw(${i})">Set</button></div></div>`).join('')}
+ modal(h)}
+function addEmp(){const e=$('#ne').value.trim().toLowerCase(),r=$('#nr').value,c=$('#nc').value==='1';
+ if(!GM.test(e))return toast('সঠিক Gmail লিখুন');if(emp(e))return toast('এই Gmail আগেই আছে');
+ if(!isAdm()&&(/Admin/.test(r)||c))return toast('Admin রোল/অনুমতি শুধু Admin দিতে পারে');
+ db.emp.push({email:e,role:r,cc:c});audit('কর্মচারী যোগ: '+e);save();profile()}
+function delEmp(i){const e=db.emp[i];if(!e||e.email===user)return;if(/Admin/.test(e.role)&&!isAdm())return toast('অনুমতি নেই');db.emp.splice(i,1);delete db.users[e.email];db.reqs=db.reqs.filter(x=>x!==e.email);audit('কর্মচারী মুছে ফেলা: '+e.email);save();profile()}
+async function mkUser(){const e=$('#cu').value,p=$('#cp').value;if(!emp(e))return;if(p.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');db.users[e]={h:await H(p)};audit('ইউজার তৈরি: '+e);save();toast('ইউজার তৈরি হয়েছে');profile()}
+async function resetPw(i){const e=Object.keys(db.users)[i],p=$('#rp'+i).value;if(p.length<6)return toast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');
+ if(emp(e)&&/Admin/.test(emp(e).role)&&!isAdm())return toast('অনুমতি নেই');
+ db.users[e].h=await H(p);db.reqs=db.reqs.filter(x=>x!==e);if(e==='admin@gmail.com')db.seed=false;audit('পাসওয়ার্ড রিসেট: '+e);save();toast('পাসওয়ার্ড বদলানো হয়েছে');profile()}
+async function init(){load();
+ if(!db.emp.length)mode='setup';
+ authUI();try{const u=sessionStorage.getItem(UK)||localStorage.getItem(UK);if(u&&db.users[u]&&emp(u)){user=u;start()}}catch(e){}}
+function start(){$('#login').style.display='none';$('#app').style.display='block';$('#av').textContent=user[0].toUpperCase();
+ $('#links').innerHTML=ORDER.map(k=>`<a data-k="${k}" onclick="go('${k}')">${k==='dash'?'🏠 ড্যাশবোর্ড':M[k].ic+' '+M[k].n}</a>`).join('')+
+ `<a onclick="backup()">💾 ব্যাকআপ</a><a onclick="$('#rf').click()">♻️ রিস্টোর</a><input type="file" id="rf" hidden accept=".json" onchange="restore(this)">`;
+ $('#bot').innerHTML=BOT.map(k=>`<a data-k="${k}" onclick="go('${k}')">${k==='dash'?'🏠<br>ড্যাশ':M[k].ic+'<br>'+M[k].n.split(' ')[0]}</a>`).join('');go(cur)}
+function go(k){cur=k;drawer(0);document.querySelectorAll('[data-k]').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+ $('#title').textContent=k==='dash'?'Executive Dashboard':M[k].n;$('#brand').style.display=k==='dash'?'block':'none';render();scrollTo(0,0)}
+function drawer(o){$('#side').classList.toggle('open',!!o);$('#scrim').classList.toggle('on',!!o)}
+function theme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ryze_theme',t)}catch(e){}}
+function render(){const v=$('#view');v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');
+ if(cur==='dash')v.innerHTML=filterBar()+dash();else if(M[cur].custom==='due')v.innerHTML=due();else if(M[cur].custom==='rep')v.innerHTML=filterBar()+rep();else if(cur==='ana')v.innerHTML=filterBar()+ana();else v.innerHTML=(M[cur].d?filterBar():'')+module(cur);
+ document.querySelectorAll('[data-n]').forEach(e=>count(e));}
+function filterBar(){const d=(id,v)=>`<div class="dt"><input type="date" id="${id}" value="${v}" class="${v?'':'e'}" oninput="this.classList.toggle('e',!this.value);this.nextElementSibling.style.display=this.value?'none':'block'"><span class="ph" style="display:${v?'none':'block'}">তারিখ বাছুন</span></div>`;
+ return`<div class="card" style="margin-bottom:12px"><div class="g2"><div><label>শুরুর তারিখ</label>${d('rf1',range.from)}</div><div><label>শেষ তারিখ</label>${d('rf2',range.to)}</div></div><div class="g2" style="grid-template-columns:2fr 1fr;margin-top:10px"><button class="btn" onclick="applyR()">হিসাব করুন</button><button class="btn s" onclick="range={from:'',to:''};render()">রিসেট</button></div><div style="font-size:12px;color:var(--tx2);margin-top:8px"><span style="color:var(--g)">●</span> ${range.from||range.to?(range.from||'শুরু')+' → '+(range.to||'আজ'):'সব রেকর্ড দেখানো হচ্ছে'}</div></div>`}
+function filterBarOld(){return`<div class="card" style="margin-bottom:12px"><div class="row"><div style="flex:1;min-width:130px"><label>শুরুর তারিখ</label><input type="date" id="rf1" value="${range.from}"></div><div style="flex:1;min-width:130px"><label>শেষ তারিখ</label><input type="date" id="rf2" value="${range.to}"></div><button class="btn" onclick="applyR()">হিসাব করুন</button><button class="btn s" onclick="range={from:'',to:''};render()">রিসেট</button></div><div class="m" style="font-size:12px;color:var(--tx2);margin-top:6px">${range.from||range.to?'ফিল্টার: '+(range.from||'শুরু')+' → '+(range.to||'আজ'):'সব রেকর্ড দেখানো হচ্ছে'}</div></div>`}
+function applyR(){const f=$('#rf1').value,t=$('#rf2').value;if(f&&t&&f>t)return toast('শুরুর তারিখ শেষ তারিখের আগে হতে হবে');range={from:f,to:t};render()}
+function count(e){const n=+e.dataset.n,s=performance.now();const fn=t=>{const p=Math.min(1,(t-s)/700);e.textContent=(e.dataset.c?'৳':'')+Math.round(n*p).toLocaleString('en-IN');if(p<1)requestAnimationFrame(fn)};requestAnimationFrame(fn)}
+const K=(l,n,c,cls,ic)=>`<div class="card kpi ${cls||''}">${ic?`<span class="ki">${ic}</span>`:''}<small>${l}</small><b data-n="${n}" ${c?'data-c=1':''}>0</b></div>`;
+function totals(){const s=rows('sim'),p=rows('pay'),sm=rows('simm'),ex=rows('exp'),sl=rows('sal');
+ return{qty:sum(s,r=>r.qty),pay:sum(s,r=>r.payable),rec:sum(s,r=>r.received),out:sum(s,r=>Math.max(0,r.payable-r.received)),react:sum(sm,r=>r.react),smRec:sum(sm,r=>r.received),smDue:sum(sm,r=>r.outst),rOut:sum(p,r=>r.outst),coll:sum(p,r=>r.amount),exp:sum(ex,r=>r.amount),sal:sum(sl,r=>r.payable-r.paid),sup:sum(rows('sup'),r=>r.amount)}}
+function dash(){const t=totals(),out=t.out;
+ return masterCard()+`<div class="hero"><small>SIM বাকি (Outstanding)</small><b data-n="${out}" data-c="1">0</b><div class="hs"><div><small>মোট প্রদেয়</small><span>${tk(t.pay)}</span></div><div><small>মোট প্রাপ্ত</small><span>${tk(t.rec)}</span></div><div><small>মোট SIM</small><span>${t.qty}</span></div></div></div><div class="grid">${K('রিঅ্যাকটিভ SIM',t.react,0,'','🔁')}${K('পেমেন্ট সংগ্রহ',t.coll,1,'g','💵')}${K('রিটেইলার বাকি',t.rOut,1,'r','⏳')}${K('SIM ম্যানেজার বাকি',t.smDue,1,'r','🔁')}${K('অফিস খরচ',t.exp,1,'o','🧾')}${K('বেতন ঘাটতি',t.sal,1,'r','👛')}${K('সুপারভাইজার পেমেন্ট',t.sup,1,'','🧑‍💼')}</div>
+<div class="sec">দৈনিক পারফরম্যান্স</div><div class="card">${chart()}</div>
+<div class="sec">রেঞ্জার র‍্যাংকিং (SIM)</div><div class="card">${rank()}</div>
+<div class="sec">আর্থিক সারসংক্ষেপ</div><div class="card">${[['SIM প্রদেয়',t.pay],['SIM প্রাপ্ত',t.rec],['SIM বাকি',t.out],['SIM ম্যানেজার পেমেন্ট',t.smRec],['SIM ম্যানেজার বাকি',t.smDue],['রিটেইলার আদায়',t.coll],['রিটেইলার বাকি',t.rOut],['বেতন ঘাটতি',t.sal],['অফিস খরচ',t.exp],['সুপারভাইজার পেমেন্ট',t.sup]].map(x=>`<div class="item"><span>${x[0]}</span><b>${tk(x[1])}</b></div>`).join('')}</div>
+<div class="sec">সাম্প্রতিক কার্যক্রম</div><div class="card">${db.log.slice(0,6).map(l=>`<div class="item"><span>${l.a}</span><span class="m">${l.u} · ${l.t}</span></div>`).join('')||'<div class="m">এখনও কোনো কার্যক্রম নেই। SIM এন্ট্রি দিয়ে শুরু করুন।</div>'}</div>`}
+function chart(){const by={};rows('sim').forEach(r=>{by[r.date]=by[r.date]||{p:0,r:0};by[r.date].p+=+r.payable;by[r.date].r+=+r.received});
+ const d=Object.keys(by).sort().slice(-14);if(!d.length)return'<div class="m" style="color:var(--tx2)">চার্ট দেখতে SIM এন্ট্রি যোগ করুন।</div>';
+ const mx=Math.max(...d.map(k=>by[k].p),1),w=100/d.length;
+ return`<svg viewBox="0 0 100 50" style="width:100%;height:170px" preserveAspectRatio="none">${d.map((k,i)=>`<rect x="${i*w+w*.1}" y="${45-by[k].p/mx*42}" width="${w*.38}" height="${by[k].p/mx*42}" fill="var(--p)" rx=".6"/><rect x="${i*w+w*.5}" y="${45-by[k].r/mx*42}" width="${w*.38}" height="${by[k].r/mx*42}" fill="var(--g)" rx=".6"/>`).join('')}</svg><div class="row" style="font-size:12px;color:var(--tx2)"><span style="color:var(--p)">■ প্রদেয়</span><span style="color:var(--g)">■ প্রাপ্ত</span><span>${d[0]} → ${d[d.length-1]}</span></div>`}
+function rank(){const by={};rows('sim').forEach(r=>by[r.ranger]=(by[r.ranger]||0)+ +r.qty);const a=Object.entries(by).sort((x,y)=>y[1]-x[1]).slice(0,8);if(!a.length)return'<div class="m" style="color:var(--tx2)">ডেটা নেই।</div>';const mx=a[0][1]||1;
+ return a.map(([n,q],i)=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${i+1}. ${n}</span><b>${q}</b></div><div class="bar"><i style="width:${q/mx*100}%"></i></div></div>`).join('')}
+function module(k){const m=M[k];const list=rows_(k);
+ return(can('add')?`<button class="btn" onclick="openForm('${k}')" style="margin-bottom:10px">+ নতুন যোগ করুন</button> <button class="btn s" onclick="importUI('${k}')" style="margin-bottom:10px">Import</button>`:'')+
+ `<div id="fm"></div><div class="row" style="margin-bottom:8px"><input id="q" placeholder="খুঁজুন..." oninput="filt()" style="flex:1">${can('export')?`<button class="btn s" onclick="csv('${k}')">Excel/CSV</button>`:''}</div>
+ <div class="card" id="lst">${listHtml(k,list)}</div>`}
+function rows_(k){return m_(k)?rows(k):db[k]}
+function m_(k){return !!M[k].d}
+function listHtml(k,list,q=''){const m=M[k];const cum={};if(k==='exp'){let z=0;db.exp.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(r=>{z+=+r.amount;cum[r.id]=z})}
+ list=list.slice().sort((a,b)=>(b[m.d]||'').localeCompare(a[m.d]||''));
+ if(q)list=list.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+ if(!list.length)return`<div class="m" style="color:var(--tx2);padding:8px">কোনো রেকর্ড নেই।${can('add')?' উপরের বোতামে চেপে যোগ করুন।':''}</div>`;
+ return list.map(r=>`<div class="item"><div><b>${m.t(r)}</b><div class="m">${r[m.d]||r.rso||''} ${m.c.map(c=>{const v=c[1](r);return`<span class="tag ${v>0&&c[2]==='due'?'r':''}">${c[0]}: ${tk(v)}</span>`}).join(' ')}${k==='exp'?`<span class="tag">জমা খরচ: ${tk(cum[r.id])}</span>`:''}</div></div><div style="text-align:right"><b>${m.amt(r)}</b><div>${can('edit')?`<button class="btn s sm" onclick="openForm('${k}','${r.id}')">✎</button> `:''}${can('delete')?`<button class="btn d sm" onclick="del('${k}','${r.id}')">✕</button>`:''}</div></div></div>`).join('')}
+function filt(){$('#lst').innerHTML=listHtml(cur,rows_(cur),$('#q').value.toLowerCase())}
+function openForm(k,id){const m=M[k],r=id?db[k].find(x=>x.id===id):{date:master,month:master.slice(0,7),status:'Active'};
+ $('#fm').innerHTML=`<div class="card fade" style="margin-bottom:12px"><div class="form">${m.f.map(([key,l,t,o])=>{const v=r[key]??'';
+ const inp=t==='sel'?`<select id="f_${key}">${o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:
+ t==='rg'?`<input id="f_${key}" list="rl" value="${v}" placeholder="নাম বাছুন বা লিখুন" onchange="fillR(this.value)"><datalist id="rl">${rangerOpts().map(n=>`<option>${n}`).join('')}</datalist>`:
+ `<input id="f_${key}" type="${t==='num'?'number':t}" ${t==='num'?'min="0" inputmode="decimal"':''} value="${v}">`;return`<div><label>${l}</label>${inp}</div>`}).join('')}</div>
+ <div class="row"><button class="btn" onclick="saveF('${k}','${id||''}')">সংরক্ষণ করুন</button><button class="btn s" onclick="$('#fm').innerHTML=''">বাতিল</button></div></div>`;scrollTo({top:0,behavior:'smooth'})}
+function fillR(n){const r=db.rng.find(x=>x.name===n);if(!r)return;['alt','rso','ret'].forEach(k=>{const e=$('#f_'+k);if(e&&!e.value)e.value=r[k]||''})}
+function saveF(k,id){const m=M[k],o={};for(const[key,l,t]of m.f){let v=$('#f_'+key).value.trim();
+ if(t==='num'){if(v===''||+v<0)return toast(l+' সঠিক সংখ্যা দিন');v=+v}else if(!v&&['date','month','ranger','name','desc','supervisor'].includes(key))return toast(l+' দিন');o[key]=v}
+ 
+ if(m.uniq&&o[m.uniq]&&db[k].some(x=>x[m.uniq]===o[m.uniq]&&x.id!==id))return toast('এই RSO কোড আগেই আছে');
+ if(k==='sim'&&db.sim.some(x=>x.id!==id&&x.date===o.date&&x.ranger===o.ranger&&x.ret===o.ret&&x.rso===o.rso))return toast('এই তারিখে একই এন্ট্রি আগেই আছে');
+ if(id){Object.assign(db[k].find(x=>x.id===id),o);audit(m.n+' সম্পাদনা')}else{o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);db[k].push(o);audit(m.n+' যোগ: '+m.t(o))}
+ save();toast('সংরক্ষিত হয়েছে');render()}
+let pend='';function del(k,id){if(pend!==k+id){pend=k+id;toast('মুছতে আবার ✕ চাপুন');setTimeout(()=>pend='',3000);return}pend='';db[k]=db[k].filter(x=>x.id!==id);audit(M[k].n+' মুছে ফেলা হয়েছে');save();render()}
+function masterCard(){const s=db.sim.filter(r=>r.date===master),d=range.from&&range.to&&range.from<=range.to?Math.round((ld(range.to)-ld(range.from))/864e5)+1:0;
+ return`<div class="card" style="margin-bottom:12px"><label>মাস্টার তারিখ (দৈনিক এন্ট্রির তারিখ)</label><input type="date" value="${master}" onchange="master=this.value||today();render()"><div style="font-size:13px;color:var(--tx2);margin-top:8px">এই দিনের SIM ${sum(s,r=>r.qty)} · প্রদেয় ${tk(sum(s,r=>r.payable))} · প্রাপ্ত ${tk(sum(s,r=>r.received))}${d?' · রিপোর্টের দিন: '+d:''}</div></div>`}
+function ana(){const E=()=>({q:0,p:0,c:0,o:0,ro:0}),by={},mo={};
+ rows('sim').forEach(r=>{const g=by[r.ranger]=by[r.ranger]||E(),x=mo[r.date.slice(0,7)]=mo[r.date.slice(0,7)]||E(),o=Math.max(0,r.payable-r.received);g.q+=+r.qty;g.p+=+r.payable;g.o+=o;x.q+=+r.qty;x.p+=+r.payable;x.o+=o});
+ rows('pay').forEach(r=>{const g=by[r.ranger]=by[r.ranger]||E(),x=mo[r.date.slice(0,7)]=mo[r.date.slice(0,7)]||E();g.c+=+r.amount;g.ro+=+r.outst;x.c+=+r.amount;x.ro+=+r.outst});
+ const it=(n,g)=>`<div class="item"><div><b>${n}</b><div class="m">SIM ${g.q} · প্রদেয় ${tk(g.p)}</div></div><div class="m" style="text-align:right">SIM বাকি ${tk(g.o)}<br>আদায় ${tk(g.c)}<br>রিটেইলার বাকি ${tk(g.ro)}</div></div>`,e='<div class="m" style="color:var(--tx2)">ডেটা নেই</div>';
+ return`<div class="sec">রেঞ্জার অনুযায়ী</div><div class="card">${Object.entries(by).map(([n,g])=>it(n,g)).join('')||e}</div><div class="sec">মাসিক সারসংক্ষেপ</div><div class="card">${Object.entries(mo).sort().map(([n,g])=>it(n,g)).join('')||e}</div>`}
+function due(){const by={},E=()=>({p:0,r:0,o:0,c:0,ro:0});
+ db.sim.filter(r=>inR(r,'sim')).forEach(r=>{const g=by[r.ranger]=by[r.ranger]||E();g.p+=+r.payable;g.r+=+r.received;g.o+=Math.max(0,r.payable-r.received)});
+ db.pay.filter(r=>inR(r,'pay')).forEach(r=>{const g=by[r.ranger]=by[r.ranger]||E();g.c+=+r.amount;g.ro+=+r.outst});
+ const a=Object.entries(by).sort((x,y)=>y[1].o-x[1].o);
+ return filterBar()+`<div class="grid">${K('SIM বাকি',sum(a,x=>x[1].o),1,'r')}${K('রিটেইলার বাকি',sum(a,x=>x[1].ro),1,'r')}</div><div class="sec">রেঞ্জার অনুযায়ী (SIM ও রিটেইলার আলাদা)</div><div class="card">${a.map(([n,x])=>`<div class="item"><div><b>${n}</b><div class="m">SIM প্রদেয় ${tk(x.p)} · প্রাপ্ত ${tk(x.r)}<br>রিটেইলার আদায় ${tk(x.c)} · বাকি ${tk(x.ro)}</div></div><span class="tag ${x.o>0?'r':''}">${x.o>0?'SIM বাকি '+tk(x.o):'পরিশোধিত'}</span></div>`).join('')||'<div class="m" style="color:var(--tx2)">SIM এন্ট্রি যোগ করলে এখানে হিসাব দেখা যাবে।</div>'}</div>`}
+function dueOld(){const by={};const g=n=>by[n]=by[n]||{pay:0,rec:0,col:0};
+ db.sim.filter(r=>inR(r,'sim')).forEach(r=>{g(r.ranger).pay+=+r.payable;g(r.ranger).rec+=+r.received});db.pay.filter(r=>inR(r,'pay')).forEach(r=>g(r.ranger).col+=+r.amount);
+ const a=Object.entries(by).map(([n,v])=>({n,...v,due:v.pay-v.rec-v.col})).sort((x,y)=>y.due-x.due);const tot=sum(a,x=>x.due);
+ return filterBar()+`<div class="grid">${K('মোট বাকি',tot,1,'r')}${K('পেমেন্ট সংগ্রহ',sum(a,x=>x.col),1,'g')}</div><div class="sec">রেঞ্জার অনুযায়ী বাকি</div><div class="card">${a.map(x=>`<div class="item"><div><b>${x.n}</b><div class="m">প্রদেয় ${tk(x.pay)} · প্রাপ্ত ${tk(x.rec)} · সংগ্রহ ${tk(x.col)}</div></div><span class="tag ${x.due>0?'r':''}">${x.due>0?'বাকি '+tk(x.due):'পরিশোধিত'}</span></div>`).join('')||'<div class="m" style="color:var(--tx2)">SIM এন্ট্রি যোগ করলে এখানে বাকির হিসাব দেখা যাবে।</div>'}</div>`}
+function rep(){const t=totals();const rows_=[['মোট SIM',t.qty],['মোট প্রদেয়',t.pay],['মোট প্রাপ্ত',t.rec],['SIM বাকি',t.out],['রিঅ্যাকটিভ SIM',t.react],['SIM ম্যানেজার পেমেন্ট',t.smRec],['SIM ম্যানেজার বাকি',t.smDue],['রিটেইলার আদায়',t.coll],['রিটেইলার বাকি',t.rOut],['অফিস খরচ',t.exp],['বেতন ঘাটতি',t.sal],['সুপারভাইজার পেমেন্ট',t.sup]];
+ window._rep=rows_;return`<div class="card">${rows_.map(r=>`<div class="item"><span>${r[0]}</span><b>${['মোট SIM','রিঅ্যাকটিভ SIM'].includes(r[0])?r[1]:tk(r[1])}</b></div>`).join('')}</div><div class="row" style="margin-top:10px">${can('export')?`<button class="btn" onclick="csv('rep')">Excel/CSV</button><button class="btn s" onclick="toast('PDF-এর জন্য পেজের Export → PDF ব্যবহার করুন')">PDF</button>`:''}</div>`}
+function csv(k){let h,d;if(k==='rep'){h=['বিবরণ','মান'];d=window._rep}else{const m=M[k];h=m.f.map(f=>f[1]).concat(m.c.map(c=>c[0]));d=rows_(k).map(r=>m.f.map(f=>r[f[0]]).concat(m.c.map(c=>c[1](r))))}
+ const s='\ufeff'+[h,...d].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');dl(s,'ryze_'+k+'_'+today()+'.csv','text/csv');audit('এক্সপোর্ট: '+k)}
+function dl(s,n){modal(`<h3>${n}</h3><p style="color:var(--tx2);font-size:13px">কপি করে Excel/Notepad-এ পেস্ট করুন, ফাইলে সেভ করুন।</p><textarea id="dt" rows="10" readonly></textarea><button class="btn" onclick="cpy()">কপি করুন</button>`);$('#dt').value=s}
+function cpy(){const t=$('#dt');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('কপি হয়েছে'),()=>{document.execCommand('copy');toast('কপি হয়েছে')})}catch(e){try{document.execCommand('copy');toast('কপি হয়েছে')}catch(x){toast('হাতে সিলেক্ট করে কপি করুন')}}}
+function backup(){if(!can('export'))return toast('অনুমতি নেই');dl(JSON.stringify(db),'ryze_backup_'+today()+'.json','application/json')}
+function restore(i){if(!isAdm())return toast('শুধু Admin রিস্টোর করতে পারে');const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.sim||!x.rng)throw 0;x.users=x.users||db.users;x.emp=x.emp||db.emp;x.reqs=x.reqs||[];db=x;save();render();toast('রিস্টোর সম্পন্ন')}catch(e){toast('ব্যাকআপ ফাইল সঠিক নয়')}};r.readAsText(f)}
+try{const t=localStorage.getItem('ryze_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+init();
+</script></body></html>
